@@ -455,6 +455,15 @@ h4 {
   margin-bottom: 6px;
 }
 
+.contact-list a,
+.contact-list span {
+  overflow-wrap: anywhere;
+}
+
+.contact-list li {
+  min-width: 0;
+}
+
 .contact-list a {
   font-weight: 500;
   transition: color 0.25s ease;
@@ -482,10 +491,15 @@ h4 {
 }
 
 @media (max-width: 860px) {
+  .container {
+    padding: 0 18px;
+  }
+
   .hero {
     grid-template-columns: 1fr;
-    padding-top: 56px;
-    padding-bottom: 56px;
+    gap: 32px;
+    padding-top: 44px;
+    padding-bottom: 48px;
   }
 
   .hero-media {
@@ -493,30 +507,159 @@ h4 {
   }
 
   .profile-frame {
-    max-width: 260px;
+    max-width: 230px;
+  }
+
+  .section {
+    padding-top: 52px;
+    padding-bottom: 52px;
   }
 
   .skills-grid,
   .soft-skills-grid,
   .projects-grid,
   .contact-list {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .soft-skills-grid .card:last-child,
+  .contact-list li:last-child {
+    grid-column: span 2;
   }
 }
 
 @media (max-width: 540px) {
+  .container {
+    padding: 0 14px;
+  }
+
   .header-inner {
     flex-direction: column;
     height: auto;
-    padding: 14px 0;
-    gap: 10px;
+    padding: 12px 0;
+    gap: 8px;
   }
 
   .site-nav {
-    gap: 18px;
+    gap: 16px;
+  }
+
+  .site-nav a {
+    font-size: 0.9rem;
+  }
+
+  .hero {
+    padding-top: 32px;
+    padding-bottom: 40px;
+    gap: 24px;
+  }
+
+  .profile-frame {
+    max-width: 195px;
+  }
+
+  .lead {
+    font-size: 0.96rem;
+    margin-bottom: 22px;
+  }
+
+  .hero-actions,
+  .contact-actions {
+    gap: 10px;
+  }
+
+  .btn {
+    padding: 10px 14px;
+    font-size: 0.86rem;
+  }
+
+  .section {
+    padding-top: 44px;
+    padding-bottom: 44px;
+  }
+
+  .section-heading {
+    margin-bottom: 24px;
+  }
+
+  .skills-grid,
+  .soft-skills-grid,
+  .projects-grid {
+    gap: 10px;
+  }
+
+  .card {
+    padding: 16px;
+    border-radius: 10px;
+  }
+
+  .card h3 {
+    font-size: 1.06rem;
+    margin-bottom: 10px;
+  }
+
+  .card h4 {
+    font-size: 1rem;
+    margin-bottom: 6px;
+  }
+
+  .soft-skills-grid p,
+  .project-card p {
+    font-size: 0.82rem;
+    line-height: 1.48;
+  }
+
+  .project-card {
+    gap: 14px;
+  }
+
+  .repo-path {
+    font-size: 0.76rem;
+    margin-bottom: 4px;
+  }
+
+  .text-link {
+    font-size: 0.84rem;
+  }
+
+  .tag-list {
+    gap: 6px;
+  }
+
+  .tag-list li {
+    padding: 4px 9px;
+    font-size: 0.78rem;
   }
 
   .contact-box {
-    padding: 26px;
+    padding: 20px;
+  }
+
+  .contact-note {
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+  }
+
+  .contact-list {
+    gap: 14px 12px;
+    padding-top: 18px;
+    font-size: 0.84rem;
+  }
+
+  .contact-label {
+    font-size: 0.7rem;
+    margin-bottom: 3px;
+  }
+}
+
+@media (max-width: 360px) {
+  .projects-grid,
+  .soft-skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .soft-skills-grid .card:last-child {
+    grid-column: span 1;
   }
 }
